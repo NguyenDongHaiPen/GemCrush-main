@@ -1,25 +1,36 @@
+<div align="center">
+
 # 💎 GemCrush
 
-A **Candy Crush-inspired match-3 puzzle game** built with Unity 2D. Swap colorful gems to make matches, trigger chain reactions, and crush your score goals across multiple levels!
+**A Candy Crush-inspired match-3 puzzle game built with Unity 2D**
+
+[![Unity](https://img.shields.io/badge/Unity-2022.3.62f1%20LTS-black?logo=unity)](https://unity.com/)
+[![Platform](https://img.shields.io/badge/Platform-PC%20%7C%20Mac%20%7C%20WebGL%20%7C%20Mobile-blue)](#building-the-game)
+[![License](https://img.shields.io/badge/License-Educational-green)](#license)
+[![GitHub](https://img.shields.io/badge/GitHub-NguyenDongHaiPen-181717?logo=github)](https://github.com/NguyenDongHaiPen/GemCrush-main)
+
+Swap colorful gems, trigger chain reactions, and crush your score goals across multiple handcrafted levels!
+
+</div>
 
 ---
 
 ## 🎮 Features
 
-- Classic match-3 gameplay — swap adjacent gems to form rows or columns of 3+
-- **Special bombs** created from large matches:
-  - **Row/Column Bomb** — clears an entire row or column (match 5 in a line)
-  - **Adjacent Bomb** — destroys surrounding gems (match 5 in an L/T shape)
-  - **Color Bomb** — eliminates all gems of a specific color (match 5 in a row/column)
-- **Breakable tiles** that take damage when adjacent matches are destroyed
-- **Blank/gap tiles** for non-rectangular board layouts
-- **Score goals** per level with a win/lose system
-- **Hint system** to help players find valid moves
-- **Deadlock detection** — the board auto-shuffles when no moves remain
-- **Streak multiplier** for cascading chain reactions
-- **Persistent progress** saved via Unity `PlayerPrefs`
-- **Sound effects** with randomised destroy noises
-- **Goal tracking UI** with per-level objectives
+| Feature | Description |
+|---|---|
+| ♟️ **Classic Match-3** | Swap adjacent gems to form rows or columns of 3+ |
+| 💣 **Row / Column Bomb** | Clears an entire row or column — triggered by matching 5 in a line |
+| 💥 **Adjacent Bomb** | Destroys surrounding gems — triggered by an L or T-shape match |
+| 🌈 **Color Bomb** | Eliminates all gems of a chosen color — triggered by matching 5 in a line |
+| 🧱 **Breakable Tiles** | Tiles that take damage from adjacent matches |
+| 🔲 **Blank / Gap Tiles** | Supports non-rectangular board layouts |
+| 🏆 **Score Goals** | Per-level objectives with a 3-star win system |
+| 💡 **Hint System** | Highlights a valid move when the player is stuck |
+| 🔀 **Deadlock Detection** | Auto-shuffles the board when no moves remain |
+| 🔥 **Streak Multiplier** | Bonus score for cascading chain reactions |
+| 💾 **Persistent Progress** | Level progress saved via Unity `PlayerPrefs` |
+| 🔊 **Sound Effects** | Randomised destroy sounds for satisfying audio feedback |
 
 ---
 
@@ -28,41 +39,42 @@ A **Candy Crush-inspired match-3 puzzle game** built with Unity 2D. Swap colorfu
 | Requirement | Version |
 |---|---|
 | [Unity Hub](https://unity.com/download) | Latest |
-| Unity Editor | **2022.3.62f3** (LTS) |
-> **Note:** Using a different Unity version may cause compatibility warnings or missing package errors. It is strongly recommended to use the exact version listed above.
+| Unity Editor | **2022.3.62f1 (LTS)** |
+
+> ⚠️ **Important:** Using a different Unity version may cause compatibility warnings or missing package errors. Please use the exact version listed above.
 
 ---
 
 ## 🚀 Getting Started
 
-### 1. Get the Project Files
+### 1. Clone the Repository
 
-Obtain the `GemCrush-main` folder (e.g. from a shared ZIP archive or direct folder copy) and place it somewhere convenient on your machine.
+```bash
+git clone https://github.com/NguyenDongHaiPen/GemCrush-main.git
+```
 
-If you received a ZIP file, extract it first:
-- **macOS/Linux:** Double-click the ZIP, or run `unzip GemCrush-main.zip`
-- **Windows:** Right-click the ZIP → **Extract All…**
+Or download the ZIP from GitHub and extract it.
 
 ### 2. Open in Unity Hub
 
-1. Launch **Unity Hub**.
-2. Click **"Open"** → **"Add project from disk"**.
-3. Navigate to the `GemCrush-main` folder and select it.
-4. If prompted, install **Unity 2022.3.62f3** via Unity Hub → **Installs** → **Install Editor**.
+1. Launch **Unity Hub**
+2. Click **Open → Add project from disk**
+3. Select the `GemCrush-main` folder
+4. If prompted, install **Unity 2022.3.62f1** via **Unity Hub → Installs → Install Editor**
 
-### 3. Let Unity Import the Project
+### 3. Let Unity Import
 
-On first open, Unity will import all assets and resolve packages automatically. This may take a few minutes.
+On first open, Unity will automatically import all assets and resolve packages. This may take a few minutes — grab a coffee ☕
 
 ---
 
-## ▶️ Running the Game in the Editor
+## ▶️ Running the Game
 
-1. In the **Project** panel, navigate to `Assets/Scenes/`.
-2. Double-click **`GemLevel`** to open the level-select scene, or **`GemScene`** to open the main gameplay scene directly.
-3. Press the **▶ Play** button at the top of the Editor.
+1. In the **Project** panel, go to `Assets/Scenes/`
+2. Open **`GemLevel`** for the full level-select experience, or **`GemScene`** to jump straight into gameplay
+3. Press the **▶ Play** button at the top of the Editor
 
-> **Tip:** Start from the `GemLevel` scene for the full experience including level selection.
+> 💡 **Tip:** Always start from `GemLevel` for the full intended experience.
 
 ---
 
@@ -71,39 +83,38 @@ On first open, Unity will import all assets and resolve packages automatically. 
 ```
 GemCrush-main/
 ├── Assets/
-│   ├── Animation/          # Animator controllers and clips
-│   ├── Art/                # Sprite art and textures
-│   ├── Materials/          # Unity materials
-│   ├── Prefabs/            # Reusable game object prefabs (gems, tiles, effects)
+│   ├── Animation/              # Animator controllers and clips
+│   ├── Art/                    # Sprite art and textures
+│   ├── Materials/              # Unity materials
+│   ├── Prefabs/                # Reusable prefabs (gems, tiles, effects)
 │   ├── Scenes/
-│   │   ├── GemLevel.unity  # Level selection screen
-│   │   └── GemScene.unity  # Main gameplay scene
-│   ├── Scriptable Objects/ # Level data instances (World, Level assets)
+│   │   ├── GemLevel.unity      # Level selection screen
+│   │   └── GemScene.unity      # Main gameplay scene
+│   ├── Scriptable Objects/     # Level and World data instances
 │   ├── Scripts/
 │   │   ├── Base Game Script/
-│   │   │   ├── Board.cs          # Core board logic, setup, refill, shuffle
-│   │   │   ├── Dot.cs            # Individual gem behaviour & bomb types
-│   │   │   ├── FindMatches.cs    # Match detection algorithm
-│   │   │   ├── GoalManager.cs    # Level goal tracking
-│   │   │   ├── ScoreManager.cs   # Score tracking & streak multiplier
-│   │   │   ├── HintManager.cs    # Hint system
-│   │   │   ├── SoundManager.cs   # Audio playback
-│   │   │   ├── EndGameManager.cs # Win/lose handling
-│   │   │   └── ...
+│   │   │   ├── Board.cs            # Core board logic: setup, refill, shuffle
+│   │   │   ├── Dot.cs              # Gem behaviour and bomb types
+│   │   │   ├── FindMatches.cs      # Match-detection algorithm
+│   │   │   ├── GoalManager.cs      # Level goal tracking
+│   │   │   ├── ScoreManager.cs     # Score and streak multiplier
+│   │   │   ├── HintManager.cs      # Hint system
+│   │   │   ├── SoundManager.cs     # Audio playback
+│   │   │   └── EndGameManager.cs   # Win / lose handling
 │   │   ├── Game Data Scripts/
-│   │   │   └── GameData.cs       # PlayerPrefs persistence layer
+│   │   │   └── GameData.cs         # PlayerPrefs persistence layer
 │   │   ├── Scriptable Object Blueprints/
-│   │   │   ├── Level.cs          # Level data schema (grid size, dots, goals)
-│   │   │   └── World.cs          # World data schema (array of levels)
+│   │   │   ├── Level.cs            # Level schema (grid, dots, goals)
+│   │   │   └── World.cs            # World schema (ordered levels)
 │   │   └── UI/
-│   │       ├── LevelButton.cs    # Level select button logic
-│   │       ├── ConfirmPanel.cs   # Level confirmation popup
-│   │       └── BackToGemLevel.cs # Navigation back to level select
-│   ├── Sounds/             # Audio clips
-│   └── TextMesh Pro/       # TMP font and shader assets
+│   │       ├── LevelButton.cs      # Level-select button logic
+│   │       ├── ConfirmPanel.cs     # Level confirmation popup
+│   │       └── BackToGemLevel.cs   # Navigation back to level select
+│   ├── Sounds/                 # Audio clips
+│   └── TextMesh Pro/           # TMP fonts and shader assets
 ├── Packages/
-│   └── manifest.json       # Unity package dependencies
-├── ProjectSettings/        # Unity project configuration
+│   └── manifest.json           # Unity package dependencies
+├── ProjectSettings/            # Unity project configuration
 └── README.md
 ```
 
@@ -111,28 +122,28 @@ GemCrush-main/
 
 ## ⚙️ Configuring Levels
 
-Levels are defined using **ScriptableObjects**:
+Levels are data-driven using **ScriptableObjects** — no code changes needed to design levels.
 
-1. In the **Project** panel, navigate to `Assets/Scriptable Objects/`.
+1. In the **Project** panel, navigate to `Assets/Scriptable Objects/`
 2. Select a **Level** asset to configure:
    - **Width / Height** — board grid dimensions
    - **Dots** — gem prefab types available in this level
-   - **Score Goals** — score thresholds for 1, 2, and 3 stars
-   - **Board Layout** — define blank or breakable tiles at specific coordinates
-3. Select the **World** asset to set the ordered list of levels.
+   - **Score Goals** — thresholds for 1, 2, and 3 stars
+   - **Board Layout** — mark blank or breakable tiles at specific grid positions
+3. Select the **World** asset to set the ordered list of levels
 
 ---
 
 ## 🏗️ Building the Game
 
-1. Go to **File → Build Settings**.
-2. Select your target platform (PC, Mac, Android, iOS, WebGL, etc.).
-3. Click **"Add Open Scenes"** to include the game scenes.
-4. Click **"Build"** and choose an output folder.
+1. Go to **File → Build Settings**
+2. Select your target platform (PC, Mac, Android, iOS, WebGL, etc.)
+3. Click **"Add Open Scenes"** to include both game scenes
+4. Click **"Build"** and choose an output directory
 
 ---
 
-## 📦 Key Packages Used
+## 📦 Key Packages
 
 | Package | Version |
 |---|---|
@@ -146,20 +157,24 @@ Levels are defined using **ScriptableObjects**:
 
 ## 🐛 Troubleshooting
 
-| Issue | Solution |
+| Problem | Solution |
 |---|---|
-| Missing scripts on GameObjects | Ensure you opened the project with Unity **2022.3.62f3** |
-| Packages not resolving | Go to **Window → Package Manager** and click **"Refresh"** |
-| Blank board on Play | Make sure a **World** ScriptableObject is assigned to the `Board` component in the scene |
-| No sound | Check that the `SoundManager` prefab is present in the scene |
-| Level does not load | Verify `PlayerPrefs` key `"Current Level"` is set to a valid index, or clear PlayerPrefs via **Edit → Clear All PlayerPrefs** |
+| Missing scripts on GameObjects | Open the project with exactly **Unity 2022.3.62f1** |
+| Packages not resolving | **Window → Package Manager → Refresh** |
+| Blank board on Play | Assign a **World** ScriptableObject to the `Board` component in the scene |
+| No sound | Confirm the `SoundManager` prefab is present in the scene |
+| Level does not load | Clear PlayerPrefs via **Edit → Clear All PlayerPrefs** and try again |
 
 ---
 
 ## 📄 License
 
-This project is intended for educational and portfolio purposes.
+This project is for **educational and portfolio purposes only**.
 
 ---
 
+<div align="center">
+
 *Made with ❤️ using Unity 2022.3 LTS*
+
+</div>
